@@ -1,0 +1,31 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: emqx
+    metrics_path: /api/v5/prometheus/stats
+    basic_auth:
+      username: admin
+      password: public
+    static_configs:
+      - targets: ["emqx:18083"]
+
+  - job_name: rabbitmq
+    static_configs:
+      - targets: ["rabbitmq-exporter:9419"]
+
+  - job_name: mongodb
+    static_configs:
+      - targets: ["mongodb-exporter:9216"]
+
+  - job_name: metrics-service
+    static_configs:
+      - targets: ["metrics-service:8083"]
+
+  - job_name: iot-controller
+    static_configs:
+      - targets: ["iot-controller:9102"]
+
+  - job_name: rule-engine
+    static_configs:
+      - targets: ["rule-engine:9104"]
